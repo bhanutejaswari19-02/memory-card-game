@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ff">
+  <title>Match &amp; Bloom — Memory Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Match and Bloom home">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <span>match<span class="brand-amp">&amp;</span>bloom</span>
+      </a>
+      <span class="top-note"><span class="sparkle" aria-hidden="true">✦</span> A little brain break</span>
+    </header>
+
+    <section class="welcome-screen" id="welcome-screen">
+      <div class="welcome-art" aria-hidden="true">
+        <span class="float-card float-card-one">🌈</span>
+        <span class="float-card float-card-two">🍓</span>
+        <span class="float-card float-card-three">⭐</span>
+        <span class="float-spark float-spark-one">✦</span>
+        <span class="float-spark float-spark-two">✳</span>
+      </div>
+      <div class="welcome-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEW FAVORITE BRAIN BREAK</p>
+        <h1>Find your<br><span>perfect match.</span></h1>
+        <p class="welcome-description">Flip the cards, find the pairs, and give your memory a little workout. Ready when you are!</p>
+      </div>
+      <form class="start-card" id="start-form">
+        <label for="player-name">What should we call you?</label>
+        <input id="player-name" name="name" maxlength="20" placeholder="Your name" autocomplete="given-name" required>
+        <fieldset class="difficulty-picker">
+          <legend>Pick your challenge</legend>
+          <div class="difficulty-options">
+            <button class="difficulty-option is-selected" type="button" data-difficulty="Easy" aria-pressed="true">
+              <span class="difficulty-emoji" aria-hidden="true">🌱</span>
+              <span class="difficulty-label">Easy</span>
+              <span class="difficulty-detail">4 × 4</span>
+            </button>
+            <button class="difficulty-option" type="button" data-difficulty="Medium" aria-pressed="false">
+              <span class="difficulty-emoji" aria-hidden="true">🌼</span>
+              <span class="difficulty-label">Medium</span>
+              <span class="difficulty-detail">5 × 4</span>
+            </button>
+            <button class="difficulty-option" type="button" data-difficulty="Hard" aria-pressed="false">
+              <span class="difficulty-emoji" aria-hidden="true">🌻</span>
+              <span class="difficulty-label">Hard</span>
+              <span class="difficulty-detail">6 × 6</span>
+            </button>
+          </div>
+        </fieldset>
+        <button class="button button-primary start-button" id="start-button" type="submit">
+          <span id="start-button-label">Let’s play</span> <span aria-hidden="true">→</span>
+        </button>
+        <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+      </form>
+      <div class="welcome-footnote"><span aria-hidden="true">♥</span> No rush. Just have fun.</div>
+    </section>
+
+    <section class="game-screen" id="game-screen" hidden>
+      <div class="game-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> LOOK CLOSELY, <span id="greeting-name">FRIEND</span></p>
+          <h1>Find the pairs<span class="heading-period">.</span></h1>
+          <p class="game-subtitle">Match two cards with the same symbol.</p>
+        </div>
+        <span class="difficulty-badge" id="difficulty-badge">🌱 EASY</span>
+      </div>
+      <div class="stats-bar" aria-label="Game statistics">
+        <div class="stat"><span class="stat-icon stat-icon-pink" aria-hidden="true">↻</span><span class="stat-copy"><span class="stat-label">MOVES</span><strong id="moves-stat">0</strong></span></div>
+        <div class="stat"><span class="stat-icon stat-icon-yellow" aria-hidden="true">◷</span><span class="stat-copy"><span class="stat-label">TIME</span><strong id="time-stat">00:00</strong></span></div>
+        <div class="stat"><span class="stat-icon stat-icon-green" aria-hidden="true">✿</span><span class="stat-copy"><span class="stat-label">PAIRS</span><strong id="pairs-stat">0 / 8</strong></span></div>
+        <div class="stat"><span class="stat-icon stat-icon-purple" aria-hidden="true">✦</span><span class="stat-copy"><span class="stat-label">SCORE</span><strong id="score-stat">0</strong></span></div>
+      </div>
+      <div class="board-wrap">
+        <div class="game-board" id="game-board" aria-label="Memory card board"></div>
+        <p class="board-hint" id="board-hint" aria-live="polite" aria-atomic="true">Pick any card to get started ✨</p>
+      </div>
+      <div class="game-actions">
+        <button class="button button-secondary" id="restart-button" type="button"><span aria-hidden="true">↻</span> Start over</button>
+        <button class="text-button" id="home-button" type="button">← Change player</button>
+      </div>
+    </section>
+
+    <section class="win-overlay" id="win-overlay" role="dialog" aria-modal="true" aria-labelledby="win-title" hidden>
+      <div class="win-card">
+        <div class="win-confetti" aria-hidden="true">✦　✿　✧　✦　✿</div>
+        <div class="win-icon" aria-hidden="true">🏆</div>
+        <p class="eyebrow">YOU DID IT!</p>
+        <h2 id="win-title">Lovely work, <span id="win-name">friend</span>!</h2>
+        <p class="win-message">Every pair found. Your memory is blooming!</p>
+        <div class="win-summary">
+          <div><span>YOUR SCORE</span><strong id="win-score">0</strong></div>
+          <div><span>YOUR TIME</span><strong id="win-time">00:00</strong></div>
+          <div><span>YOUR MOVES</span><strong id="win-moves">0</strong></div>
+        </div>
+        <button class="button button-primary" id="play-again-button" type="button">Play again <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+    <footer class="page-footer">Made for curious minds <span aria-hidden="true">✿</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='game.js') }}" defer></script>
+</body>
+</html>
